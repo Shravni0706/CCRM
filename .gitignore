@@ -1,0 +1,7 @@
+/.idea
+/out
+/*.class
+target/
+*.log
+backup/
+exports/
