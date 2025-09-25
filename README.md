@@ -34,17 +34,87 @@ Project features implemented
 - 2021 — Java 17: LTS, pattern matching preview features
 - 2023 — Java 21: LTS (used for this project)
 
+### Notes (short bullets)
+- Java follows both feature and LTS release cycles; LTS releases (e.g., 11, 17, 21) are recommended for production.
+- Java 8 introduced major API additions (Streams, java.time) that changed common programming patterns.
+- Recent Java versions add language features (records, pattern matching) that simplify data modeling.
+
 ## Java ME vs Java SE vs Java EE (Jakarta EE)
 
 - Java ME (Micro Edition): For embedded/mobile devices with limited resources. Smaller class libraries.
 - Java SE (Standard Edition): Desktop and general-purpose Java apps (what this project uses). Contains core language, libraries, and standard APIs.
 - Java EE / Jakarta EE: Enterprise edition for large server-side systems (servlets, EJBs, JPA). Built on top of SE with additional enterprise APIs.
 
+### Comparison table
+
+| Aspect | Java ME | Java SE | Java EE / Jakarta EE |
+|---|---:|---:|---|
+| Target devices | Embedded / IoT / Mobile | Desktop, CLI, general servers | Enterprise servers and web apps |
+| Feature set | Subset of SE | Core language & libraries | SE + enterprise APIs (JPA, Servlets, JMS) |
+| Use cases | Small footprint devices | Tools, desktop apps, CLI utilities | Large-scale web services, transactional systems |
+| Typical libs | Lightweight VM & APIs | java.base, java.net, java.nio, java.time | Servlet API, JPA, CDI, EJB, JMS |
+
+
 ## JDK vs JRE vs JVM
 
 - JVM (Java Virtual Machine): Executes compiled bytecode.
 - JRE (Java Runtime Environment): JVM + platform libraries needed to run Java applications.
 - JDK (Java Development Kit): JRE + developer tools (javac, javadoc, jar) necessary to compile/build Java code.
+
+### How they interact (simple flow)
+1. You write Java source (.java) and compile it with `javac` (from JDK) to produce `.class` bytecode.
+2. The `.class` files are executed by the JVM (packaged inside the JRE/JDK). The JVM loads classes, performs bytecode verification and executes them.
+3. The JRE contains the JVM plus standard class libraries required at runtime; the JDK includes both the JRE and developer tools.
+
+---
+
+## Install & configure Java on Windows (step-by-step)
+
+1. Download the JDK 21 installer from a vendor (Eclipse Temurin/Adoptium, Oracle, or others). Example: https://adoptium.net/
+2. Run the installer and follow prompts. Default install path is typically `C:\Program Files\Eclipse Adoptium\jdk-21`.
+3. Set environment variables:
+	- Open Start → type "Environment Variables" → Edit the system environment variables → Environment Variables...
+	- Create or edit `JAVA_HOME` with the JDK install path, e.g., `C:\Program Files\Eclipse Adoptium\jdk-21`.
+	- Append `%JAVA_HOME%\bin` to the `Path` system variable.
+4. Open PowerShell and verify installation:
+
+```powershell
+java -version
+javac -version
+```
+
+Place a screenshot of the `java -version` output at `screenshots/java-version.png`.
+
+Troubleshooting:
+- If `java` isn't recognized, confirm `JAVA_HOME` is set and `%JAVA_HOME%\bin` is in `Path`.
+- If multiple Java versions are installed, you may need to reorder `Path` or remove older paths.
+
+---
+
+## Using Eclipse IDE (new project creation & run configuration)
+
+Steps to import and run this project in Eclipse (recommended):
+
+1. Open Eclipse (IDE for Java Developers).
+2. File → New → Java Project.
+	- Project name: `ccrm` (or any preferred name).
+	- Uncheck "Use default location" and point to this repository's folder if you want to use the existing workspace structure, or create a new workspace and import sources.
+3. If you created a new project, copy the `src` folder contents into the project's `src` or use File → Import → General → Existing Projects into Workspace.
+4. Configure the project's JDK to use Java 21: Project → Properties → Java Build Path → Libraries → Add Library → JRE System Library → Alternate JRE -> select Java 21.
+5. Create a Run Configuration:
+	- Run → Run Configurations... → Java Application → New
+	- Name: `CCRM Run`
+	- Project: select `ccrm`
+	- Main class: `edu.ccrm.cli.Main`
+	- Apply and Run.
+
+Place screenshots for the Eclipse project and run configuration in `screenshots/eclipse-setup.png` and `screenshots/program-run.png` respectively.
+
+Notes on running in Eclipse: enable assertions by editing the run configuration's VM arguments and adding `-ea`.
+
+---
+
+I updated this README to include the requested detailed sections. Add your captured screenshots to the `screenshots/` folder and I will validate their presence and complete the final deliverable checklist.
 
 ## How to install & verify Java on Windows (summary)
 1. Download JDK 21 from a vendor (Temurin, Oracle, or other distributions).
